@@ -41,3 +41,15 @@ Hoặc mở `EmailSender.slnx` bằng Visual Studio rồi bấm Start.
 | `EmailSender/MainForm.cs` | Giao diện, kiểm tra dữ liệu nhập, xử lý tệp đính kèm |
 | `EmailSender/EmailService.cs` | Tạo email MIME (UTF-8, đính kèm) và gửi qua Gmail SMTP với STARTTLS |
 | `EmailSender/Program.cs` | Điểm khởi chạy |
+
+## Gửi email bằng phiên openssl
+
+`tools/openssl-smtp-gmail.ps1` mở một phiên `openssl s_client -starttls smtp -connect smtp.gmail.com:587 -crlf -ign_eof -debug`
+và gửi lần lượt EHLO, AUTH PLAIN, MAIL FROM, RCPT TO, DATA, QUIT (EHLO và STARTTLS đầu tiên do openssl tự gửi, thấy được nhờ `-debug`).
+App Password được nhập ẩn, dòng AUTH PLAIN được che khi in ra.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/openssl-smtp-gmail.ps1
+```
+
+Cần openssl (có sẵn trong Git for Windows: `C:\Program Files\Git\mingw64\bin\openssl.exe`).
